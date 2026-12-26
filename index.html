@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanso — Minimalist Bento Portfolio for Developers &amp; Designers</title>
+  <meta name="description" content="A crisp, bento-grid personal portfolio and case study template built with HTML5, Tailwind CSS, and Light/Dark mode." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (localStorage.getItem('kanso-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: 'var(--color-paper)',
+            surface: 'var(--color-surface)',
+            ink: 'var(--color-ink)',
+            muted: 'var(--color-muted)',
+            line: 'var(--color-line)',
+            accent: {
+              DEFAULT: '#4F46E5',
+              dark: '#4338CA',
+              soft: 'var(--color-accent-soft)',
+              border: 'var(--color-accent-border)',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-paper: #F6F6F4;
+      --color-surface: #FFFFFF;
+      --color-ink: #111827;
+      --color-muted: #6B7280;
+      --color-line: #E5E7EB;
+      --color-accent-soft: #EEF2FF;
+      --color-accent-border: #C7D2FE;
+    }
+
+    html.dark {
+      --color-paper: #0B0D12;
+      --color-surface: #131720;
+      --color-ink: #F3F4F6;
+      --color-muted: #9CA3AF;
+      --color-line: #222938;
+      --color-accent-soft: rgba(79, 70, 229, 0.18);
+      --color-accent-border: rgba(129, 140, 248, 0.35);
+    }
+
+    body {
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      transition: background-color 200ms ease, color 200ms ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .bento-card {
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .bento-card:hover {
+      border-color: var(--color-accent-border);
+    }
+  </style>
+</head>
+<body class="font-sans bg-paper text-ink selection:bg-accent-soft selection:text-accent">
+
+  <!-- ======================================================
+       TOP BAR
+       ====================================================== -->
+  <header class="mx-auto flex max-w-6xl items-center justify-between px-4 pb-2 pt-6 sm:px-6 lg:px-8">
+    <a href="index.html" class="flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-ink">
+      <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-accent text-xs font-extrabold text-white">K</span>
+      <span>Kanso</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 text-sm font-medium text-muted sm:flex" aria-label="Primary">
+      <a href="#work" class="transition-colors hover:text-ink">Work</a>
+      <a href="#about" class="transition-colors hover:text-ink">About</a>
+      <a href="project.html" class="transition-colors hover:text-ink">Case Study</a>
+      <a href="#contact" class="transition-colors hover:text-ink">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <button id="theme-toggle" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition-colors hover:text-ink" aria-label="Toggle dark mode">
+        <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+        </svg>
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+      <a href="#contact" class="rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper transition-colors hover:bg-accent hover:text-white">
+        Hire me
+      </a>
+    </div>
+  </header>
+
+  <!-- ======================================================
+       MAIN BENTO GRID
+       ====================================================== -->
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- ROW 1: HERO INTRO + PORTRAIT + STATUS -->
+    <section class="grid grid-cols-1 gap-4 md:grid-cols-12">
+
+      <!-- Card 1: Main Intro (8 cols) -->
+      <div class="bento-card flex flex-col justify-between rounded-3xl border border-line bg-surface p-7 shadow-card sm:p-9 md:col-span-8">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            Available for Q1 projects
+          </div>
+
+          <h1 class="mt-6 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            Product Designer &amp; Frontend Engineer crafting <span class="text-accent">calm software.</span>
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+            I’m Lucas Mercer, based in Amsterdam. I help SaaS founders and product teams turn complex workflows into fast, minimalist web interfaces.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#work" class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark">
+            Explore selected work
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <button id="copy-email-btn" type="button" data-email="hello@lucasmercer.dev" class="inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent">
+            <svg class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copy-email-label">Copy email</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Portrait + Quick Stats (4 cols) -->
+      <div class="grid grid-cols-1 gap-4 md:col-span-4">
+        <div class="bento-card overflow-hidden rounded-3xl border border-line bg-surface p-2.5 shadow-card">
+          <img
+            src="images/avatar-creator.jpg"
+            alt="Lucas Mercer — Product Designer and Frontend Engineer"
+            class="aspect-square w-full rounded-2xl object-cover object-top"
+          />
+        </div>
+
+        <div class="bento-card grid grid-cols-2 divide-x divide-line rounded-3xl border border-line bg-surface p-5 shadow-card">
+          <div class="pr-4">
+            <p class="font-display text-2xl font-extrabold text-ink">7+ yrs</p>
+            <p class="mt-0.5 text-xs text-muted">Product &amp; UI</p>
+          </div>
+          <div class="pl-4">
+            <p class="font-display text-2xl font-extrabold text-ink">34</p>
+            <p class="mt-0.5 text-xs text-muted">Shipped apps</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: WORK FILTER + PROJECTS BENTO -->
+    <section id="work" class="mt-12">
+      <div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Selected Work</p>
+          <h2 class="mt-1 font-display text-2xl font-bold tracking-tight text-ink">Projects &amp; Case Studies</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="inline-flex w-fit flex-wrap gap-1.5 rounded-2xl border border-line bg-surface p-1.5">
+          <button type="button" data-filter="all" class="filter-btn rounded-xl bg-ink px-3.5 py-1.5 text-xs font-semibold text-paper transition-colors">All</button>
+          <button type="button" data-filter="saas" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink">SaaS</button>
+          <button type="button" data-filter="design" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink">Design System</button>
+          <button type="button" data-filter="web" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink">Web App</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+        <!-- Project 1 (Large 7 cols) -->
+        <a href="project.html" data-category="saas" class="project-card bento-card group flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card md:col-span-7">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">SaaS · 2026</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-ink group-hover:text-accent">Ledgerly — Cashflow Forecasting</h3>
+              <p class="mt-1.5 text-sm text-muted">Redesigned the core financial workspace and onboarding, lifting trial-to-paid conversion by 34%.</p>
+            </div>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:text-accent">↗</span>
+          </div>
+          <div class="mt-5 overflow-hidden rounded-2xl border border-line bg-paper">
+            <img src="images/project-1.jpg" alt="Ledgerly SaaS web dashboard" class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+          </div>
+        </a>
+
+        <!-- Project 2 (5 cols) -->
+        <a href="project.html" data-category="design" class="project-card bento-card group flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card md:col-span-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">Design System</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-ink group-hover:text-accent">Forma UI Kit</h3>
+              <p class="mt-1.5 text-sm text-muted">120+ accessible components built in Figma and Tailwind CSS for fast product teams.</p>
+            </div>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:text-accent">↗</span>
+          </div>
+          <div class="mt-5 overflow-hidden rounded-2xl border border-line bg-paper">
+            <img src="images/project-2.jpg" alt="Forma UI component library" class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+          </div>
+        </a>
+
+        <!-- Project 3 (5 cols) -->
+        <a href="project.html" data-category="web" class="project-card bento-card group flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card md:col-span-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">Web App</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-ink group-hover:text-accent">Pulse — Team Analytics</h3>
+              <p class="mt-1.5 text-sm text-muted">Real-time engineering velocity dashboard with zero-clutter dark mode.</p>
+            </div>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:text-accent">↗</span>
+          </div>
+          <div class="mt-5 overflow-hidden rounded-2xl border border-line bg-paper">
+            <img src="images/project-3.jpg" alt="Pulse team analytics interface" class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+          </div>
+        </a>
+
+        <!-- Project 4 (7 cols) -->
+        <a href="project.html" data-category="saas" class="project-card bento-card group flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card md:col-span-7">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">SaaS · Branding</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-ink group-hover:text-accent">MonoNote — Markdown Docs</h3>
+              <p class="mt-1.5 text-sm text-muted">Brand identity, marketing site, and keyboard-first web editor for distributed teams.</p>
+            </div>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:text-accent">↗</span>
+          </div>
+          <div class="mt-5 overflow-hidden rounded-2xl border border-line bg-paper">
+            <img src="images/project-4.jpg" alt="MonoNote editorial workspace" class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ROW 3: ABOUT + STACK + DESK PHOTO -->
+    <section id="about" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
+      <!-- About Card -->
+      <div class="bento-card flex flex-col justify-between rounded-3xl border border-line bg-surface p-7 shadow-card md:col-span-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">About</p>
+          <h2 class="mt-2 font-display text-xl font-bold text-ink">Design systems meet production code.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Instead of handing over static mockups, I prototype and ship directly in HTML, Tailwind CSS, and TypeScript — so nothing gets lost between design and engineering.
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink">Figma</span>
+          <span class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink">Tailwind CSS</span>
+          <span class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink">TypeScript</span>
+          <span class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink">React / Next.js</span>
+          <span class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink">Astro</span>
+        </div>
+      </div>
+
+      <!-- Desk Photo Card -->
+      <div class="bento-card overflow-hidden rounded-3xl border border-line bg-surface p-2.5 shadow-card md:col-span-4">
+        <img src="images/desk-setup.jpg" alt="Minimalist designer desk setup" class="h-full min-h-[220px] w-full rounded-2xl object-cover" />
+      </div>
+
+      <!-- Testimonial Card -->
+      <div class="bento-card flex flex-col justify-between rounded-3xl border border-line bg-surface p-7 shadow-card md:col-span-3">
+        <blockquote class="text-sm leading-relaxed text-ink">
+          “Lucas shipped our entire v2 marketing site and dashboard UI in three weeks. Zero fluff, razor-sharp attention to detail.”
+        </blockquote>
+        <div class="mt-6 border-t border-line pt-4">
+          <p class="text-sm font-semibold text-ink">Claire Vance</p>
+          <p class="text-xs text-muted">CEO, Ledgerly</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: CONTACT CTA + SOCIALS -->
+    <section id="contact" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
+      <div class="bento-card flex flex-col justify-between rounded-3xl bg-slate-900 p-8 text-white shadow-card dark:bg-slate-800 sm:p-10 md:col-span-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-300">Let’s work together</p>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Have a product or landing page in mind?
+          </h2>
+          <p class="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+            Send a brief email with your timeline and goals. I reply within 24 hours — async friendly, no unnecessary meetings.
+          </p>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="mailto:hello@lucasmercer.dev" class="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark">
+            hello@lucasmercer.dev
+          </a>
+          <a href="project.html" class="rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+            Read a case study
+          </a>
+        </div>
+      </div>
+
+      <!-- Social Links Bento -->
+      <div class="grid grid-cols-2 gap-4 md:col-span-4">
+        <a href="#" class="bento-card flex flex-col justify-between rounded-3xl border border-line bg-surface p-5 shadow-card hover:text-accent">
+          <span class="text-xs font-semibold text-muted">GitHub</span>
+          <span class="mt-4 font-display text-base font-bold">@lucasmercer ↗</span>
+        </a>
+        <a href="#" class="bento-card flex flex-col justify-between rounded-3xl border border-line bg-surface p-5 shadow-card hover:text-accent">
+          <span class="text-xs font-semibold text-muted">X / Twitter</span>
+          <span class="mt-4 font-display text-base font-bold">@lucasbuilds ↗</span>
+        </a>
+        <a href="#" class="bento-card flex flex-col justify-between rounded-3xl border border-line bg-surface p-5 shadow-card hover:text-accent">
+          <span class="text-xs font-semibold text-muted">LinkedIn</span>
+          <span class="mt-4 font-display text-base font-bold">Connect ↗</span>
+        </a>
+        <a href="#" class="bento-card flex flex-col justify-between rounded-3xl border border-line bg-surface p-5 shadow-card hover:text-accent">
+          <span class="text-xs font-semibold text-muted">Read.cv</span>
+          <span class="mt-4 font-display text-base font-bold">Resume ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
+    <p>© <span id="year">2026</span> Lucas Mercer · Built with Kanso Template</p>
+    <div class="flex gap-5">
+      <a href="index.html" class="hover:text-ink">Home</a>
+      <a href="project.html" class="hover:text-ink">Case Study</a>
+      <a href="#contact" class="hover:text-ink">Contact</a>
+    </div>
+  </footer>
+
+  <!-- ======================================================
+       VANILLA JAVASCRIPT
+       ====================================================== -->
+  <script>
+    // 1. Dark / Light mode toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('kanso-theme', isDark ? 'dark' : 'light');
+    });
+
+    // 2. Copy email button
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-email-label');
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyLabel.textContent = 'Copied!';
+        setTimeout(() => { copyLabel.textContent = 'Copy email'; }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+
+    // 3. Project category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          const active = b.dataset.filter === filter;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-paper', active);
+          b.classList.toggle('text-muted', !active);
+        });
+        projectCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // 4. Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
